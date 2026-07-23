@@ -7,7 +7,15 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-10 sm:flex-row">
         <div className="text-center sm:text-left">
           <p className="text-sm text-fg">
-            Built by <span className="font-medium text-neon">Aarti Panchal</span>
+            Built by{" "}
+            <a
+              href={LINKS.portfolio}
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-neon underline-offset-4 transition-colors hover:text-[#4dffae] hover:underline"
+            >
+              Aarti Panchal
+            </a>
           </p>
           <p className="mt-0.5 text-xs text-muted">
             19 · AI/ML engineer · production voice AI, LLM agents, India Stack
