@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SERVER_BASE, STREAM_TOKEN } from "@/lib/links";
 import { useTestStream, type LiveTurn, type StreamState } from "@/lib/use-test-stream";
 
 export type Source = "connecting" | "live" | "simulated";
@@ -56,9 +55,9 @@ export function useLiveTest(id: string): StreamState & {
 
     let gotData = false;
     acc.current = { ...BASE };
-    const url = `${SERVER_BASE}/events/${encodeURIComponent(id)}${
-      STREAM_TOKEN ? `?token=${encodeURIComponent(STREAM_TOKEN)}` : ""
-    }`;
+    // Same-origin proxy (app/api/events/[id]) attaches the secret token
+    // server-side, so no secret ever reaches the browser.
+    const url = `/api/events/${encodeURIComponent(id)}`;
 
     let es: EventSource;
     try {
