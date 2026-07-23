@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, BarChart3, Check, Github, Phone, PhoneCall } from "lucide-react";
+import { ArrowRight, BarChart3, Github, Phone, PhoneCall } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { ScoreRing } from "@/components/score-ring";
 import { SiteNav } from "@/components/site-nav";
@@ -15,7 +15,6 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 export default function LandingPage() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-bg text-fg">
-      {/* film-grain overlay across the whole page */}
       <div className="noise-overlay pointer-events-none fixed inset-0 z-0" />
       <div className="relative z-10">
         <SiteNav />
@@ -32,108 +31,166 @@ export default function LandingPage() {
   );
 }
 
-/* ================================================================== *
- * HERO                                                               *
- * ================================================================== */
-function Hero() {
-  return (
-    <section className="relative flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center overflow-hidden px-4 py-20 text-center">
-      {/* subtle star field + a single faint indigo glow */}
-      <div className="stars-bg pointer-events-none absolute inset-0 opacity-70" />
-      <div className="pointer-events-none absolute left-1/2 top-[6%] h-[460px] w-[860px] max-w-[95vw] -translate-x-1/2 rounded-full bg-indigo/10 blur-[150px]" />
-
-      <FloatingCards />
-
-      <motion.div
-        initial="hidden"
-        animate="show"
-        variants={{ show: { transition: { staggerChildren: 0.09 } } }}
-        className="relative z-10 flex max-w-3xl flex-col items-center"
-      >
-        <motion.span
-          variants={fade}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] text-muted"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-indigo" />
-          v0.1 · open source
-        </motion.span>
-
-        <motion.h1
-          variants={fade}
-          className="mt-7 text-balance text-5xl font-bold leading-[1.03] tracking-tight text-white sm:text-6xl md:text-7xl"
-        >
-          Test your voice agent.
-          <br />
-          Automatically.
-        </motion.h1>
-
-        <motion.p
-          variants={fade}
-          className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg"
-        >
-          voxharness calls your agent, plays the customer in Hindi, Kannada,
-          Telugu, and Tamil, and scores every response.{" "}
-          <span className="text-fg">No human ever picks up the phone.</span>
-        </motion.p>
-
-        <motion.div
-          variants={fade}
-          className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
-        >
-          <Link href="/new" className={cn(buttonVariants("primary", "lg"), "group w-full rounded-lg sm:w-auto")}>
-            Get Started
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-          <a
-            href={LINKS.github}
-            target="_blank"
-            rel="noreferrer"
-            className={cn(buttonVariants("outline", "lg"), "w-full rounded-lg sm:w-auto")}
-          >
-            <Github className="h-4 w-4" />
-            View on GitHub
-          </a>
-        </motion.div>
-      </motion.div>
-    </section>
-  );
-}
-
 const fade = {
   hidden: { opacity: 0, y: 20 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 
-/* Floating scorecard chips scattered around the hero (desktop only). */
-const CHIPS = [
-  { node: <><span className="text-fg">642ms</span> <Check className="inline h-3.5 w-3.5 text-indigo" /></>, pos: "left-[11%] top-[24%]", dur: 6 },
-  { node: <><span className="text-muted">naturalness</span> <span className="text-fg">89</span></>, pos: "right-[9%] top-[20%]", dur: 7 },
-  { node: <><span className="text-fg">Hindi</span> <span className="text-muted">हिन्दी</span></>, pos: "left-[8%] top-[58%]", dur: 6.5 },
-  { node: <><span className="text-fg">0</span> <span className="text-muted">repeats</span></>, pos: "right-[10%] top-[60%]", dur: 5.6 },
-  { node: <span className="font-semibold text-indigo-light">PASS</span>, pos: "left-[46%] top-[80%]", dur: 7.4 },
-];
-
-function FloatingCards() {
+/* ================================================================== *
+ * HERO — copy left, terminal right                                   *
+ * ================================================================== */
+function Hero() {
   return (
-    <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
-      {CHIPS.map((c, i) => (
+    <section className="relative overflow-hidden px-4 py-16 sm:py-20 lg:py-24">
+      <div className="stars-bg pointer-events-none absolute inset-0 opacity-70" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[820px] max-w-[95vw] -translate-x-1/2 rounded-full bg-indigo/10 blur-[150px]" />
+
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        {/* left: copy */}
         <motion.div
-          key={i}
-          className={cn(
-            "absolute rounded-lg border border-border bg-surface/90 px-3 py-2 font-mono text-sm shadow-lg shadow-black/40 backdrop-blur",
-            c.pos,
-          )}
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
-          transition={{
-            opacity: { duration: 0.6, delay: 0.3 + i * 0.12 },
-            scale: { duration: 0.6, delay: 0.3 + i * 0.12 },
-            y: { duration: c.dur, repeat: Infinity, repeatType: "mirror", ease: "easeInOut", delay: i * 0.4 },
-          }}
+          initial="hidden"
+          animate="show"
+          variants={{ show: { transition: { staggerChildren: 0.09 } } }}
+          className="flex flex-col items-center text-center lg:items-start lg:text-left"
         >
-          {c.node}
+          <motion.span
+            variants={fade}
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] text-muted"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-indigo" />
+            v0.1 · open source
+          </motion.span>
+
+          <motion.h1
+            variants={fade}
+            className="mt-6 text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl"
+          >
+            Test your voice agent.
+            <br />
+            Automatically.
+          </motion.h1>
+
+          <motion.p
+            variants={fade}
+            className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg"
+          >
+            voxharness calls your agent, plays the customer in Hindi, Kannada,
+            Telugu, and Tamil, and scores every response.{" "}
+            <span className="text-fg">No human ever picks up the phone.</span>
+          </motion.p>
+
+          <motion.div
+            variants={fade}
+            className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row lg:justify-start"
+          >
+            <Link href="/new" className={cn(buttonVariants("primary", "lg"), "group w-full rounded-lg sm:w-auto")}>
+              Get Started
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href={LINKS.github}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(buttonVariants("outline", "lg"), "w-full rounded-lg sm:w-auto")}
+            >
+              <Github className="h-4 w-4" />
+              View on GitHub
+            </a>
+          </motion.div>
         </motion.div>
-      ))}
+
+        {/* right: terminal */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
+        >
+          <Terminal />
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* Realistic macOS terminal window. Restrained color per the spec. */
+function Terminal() {
+  const G = "text-[#22c55e]"; // ✓ checkmarks
+  const I = "text-[#6366f1]"; // $ prompt
+  const gray = "text-[#888]";
+  const line = "text-[#333]";
+  const RULE = "──────────────────────────────────";
+
+  return (
+    <div className="overflow-hidden rounded-xl border border-[#2a2a2a] bg-[#1a1a1a] shadow-2xl shadow-black/60">
+      {/* title bar */}
+      <div className="relative flex items-center border-b border-[#2a2a2a] bg-[#232323] px-4 py-2.5">
+        <div className="flex items-center gap-2">
+          <span className="h-3 w-3 rounded-full bg-[#ff5f56]" />
+          <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+          <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+        </div>
+        <span className="absolute left-1/2 -translate-x-1/2 font-mono text-xs text-[#888]">
+          voxharness — zsh
+        </span>
+      </div>
+
+      {/* content */}
+      <div className="overflow-x-auto p-4 font-mono text-[12px] leading-relaxed text-[#dddddd] sm:p-5 sm:text-[13px]">
+        <pre className="whitespace-pre-wrap break-words">
+          <span className={I}>$</span> voxharness dial --number +91XXXXXXXXXX --scenario raya-exit.yaml
+        </pre>
+        <div className="h-3" />
+        <div className={gray}>Connecting to agent...</div>
+        <div>
+          <span className={G}>✓</span> Call connected
+        </div>
+        <div className="h-3" />
+
+        <div className={gray}>[Turn 1/3] Speaking: &quot;Namaste, mera naam Priya hai...&quot;</div>
+        <div>
+          <span className={gray}>[Turn 1/3] Agent responded in </span>
+          <span className="text-white">642ms</span> <span className={G}>✓</span>
+        </div>
+        <div className="h-3" />
+
+        <div className={gray}>[Turn 2/3] Speaking: &quot;Mujhe apna account band karna tha...&quot;</div>
+        <div>
+          <span className={gray}>[Turn 2/3] Agent responded in </span>
+          <span className="text-white">891ms</span> <span className={G}>✓</span>
+        </div>
+        <div className="h-3" />
+
+        <div className={gray}>[Turn 3/3] Speaking: &quot;Kitne time mein process hoga?&quot;</div>
+        <div>
+          <span className={gray}>[Turn 3/3] Agent responded in </span>
+          <span className="text-white">734ms</span> <span className={G}>✓</span>
+        </div>
+        <div className="h-3" />
+
+        <div className={line}>{RULE}</div>
+        <div className="font-bold text-white">RESULT: PASS</div>
+        <div className={line}>{RULE}</div>
+        <div>
+          <span className={gray}>Latency:&nbsp;&nbsp;&nbsp;&nbsp; </span>
+          <span className="text-white">755ms avg</span>
+          <span className={gray}> (budget: </span>
+          <span className="text-white">1400ms</span>
+          <span className={gray}>) </span>
+          <span className={G}>✓</span>
+        </div>
+        <div>
+          <span className={gray}>Repetition:&nbsp; </span>
+          <span className="text-white">0 repeats</span> <span className={G}>✓</span>
+        </div>
+        <div>
+          <span className={gray}>Naturalness: </span>
+          <span className="text-white">89/100</span> <span className={G}>✓</span>
+        </div>
+        <div className={line}>{RULE}</div>
+        <div className="mt-1">
+          <span className={I}>$</span> <span className="animate-blink text-white">▋</span>
+        </div>
+      </div>
     </div>
   );
 }
@@ -152,7 +209,6 @@ function ProductShot() {
         className="mx-auto w-full max-w-4xl"
       >
         <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-2xl shadow-black/60">
-          {/* browser chrome */}
           <div className="flex items-center gap-2 border-b border-border bg-surface-2 px-4 py-3">
             <span className="h-3 w-3 rounded-full bg-border-bright" />
             <span className="h-3 w-3 rounded-full bg-border-bright" />
@@ -162,7 +218,6 @@ function ProductShot() {
             </div>
           </div>
 
-          {/* faux dashboard */}
           <div className="p-6 sm:p-8">
             <div className="mb-6 flex items-center justify-between">
               <div>

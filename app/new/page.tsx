@@ -334,9 +334,6 @@ export default function NewTestPage() {
       <SiteNav />
 
       <main className="relative flex-1">
-        {/* grid backdrop */}
-        <div className="pointer-events-none absolute inset-0 bg-grid bg-grid-fade" aria-hidden />
-
         <div className="relative mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
           {/* heading */}
           <motion.div

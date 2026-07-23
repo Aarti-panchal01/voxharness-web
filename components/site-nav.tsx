@@ -15,12 +15,14 @@ export function SiteNav() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-bg/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-[3px] bg-indigo" />
-          <span className="font-mono text-[15px] font-bold tracking-tight text-fg">voxharness</span>
+        <Link
+          href="/"
+          className="font-mono text-[15px] font-bold tracking-tight text-white"
+        >
+          voxharness
         </Link>
 
-        <nav className="hidden items-center gap-1 sm:flex">
+        <nav className="hidden items-center gap-6 sm:flex">
           {NAV.map((n) =>
             n.external ? (
               <a
@@ -28,7 +30,7 @@ export function SiteNav() {
                 href={n.href}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
+                className="text-sm text-white/80 transition-colors hover:text-white"
               >
                 {n.label}
               </a>
@@ -36,7 +38,7 @@ export function SiteNav() {
               <Link
                 key={n.label}
                 href={n.href}
-                className="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
+                className="text-sm text-white/80 transition-colors hover:text-white"
               >
                 {n.label}
               </Link>
