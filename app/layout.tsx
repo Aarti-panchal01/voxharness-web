@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { MotionConfig } from "framer-motion";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "voxharness",
     description:
-      "It calls your voice agent, plays the customer, and scores every response. Zero humans. Built from shipping production voice AI at Inverix.",
+      "Your voice agent is only as good as your last test. voxharness calls it, plays the customer, and scores every response. Zero humans.",
     type: "website",
   },
 };
@@ -34,7 +35,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
-      <body className="min-h-screen bg-bg text-fg antialiased">{children}</body>
+      <body className="min-h-screen bg-bg text-fg antialiased">
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      </body>
     </html>
   );
 }

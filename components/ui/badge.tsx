@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 type BadgeVariant = "pass" | "fail" | "warn" | "neutral" | "live" | "purple";
 
 const styles: Record<BadgeVariant, string> = {
-  pass: "border-neon/40 bg-neon/10 text-neon",
+  pass: "border-indigo/40 bg-indigo/10 text-indigo-light",
   fail: "border-danger/40 bg-danger/10 text-danger",
   warn: "border-warn/40 bg-warn/10 text-warn",
   neutral: "border-border-bright bg-surface-2 text-muted",
-  live: "border-neon/50 bg-neon/10 text-neon",
-  purple: "border-purple/50 bg-purple/10 text-purple-light",
+  live: "border-indigo/50 bg-indigo/10 text-indigo-light",
+  purple: "border-indigo/50 bg-indigo/10 text-indigo-light",
 };
 
 export function Badge({

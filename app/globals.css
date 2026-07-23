@@ -44,8 +44,18 @@ body {
 }
 
 ::selection {
-  background: rgba(99, 102, 241, 0.25);
-  color: #eafff4;
+  background: rgba(99, 102, 241, 0.28);
+  color: #e0e7ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-live,
+  .animate-scan,
+  .animate-shimmer,
+  .animate-float-slow,
+  .animate-blink {
+    animation: none !important;
+  }
 }
 
 /* thin neon-tinted scrollbar */

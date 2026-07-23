@@ -6,9 +6,9 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-indigo text-white font-semibold hover:bg-indigo-dim transition-colors",
+    "bg-indigo-dim text-white font-semibold hover:bg-indigo transition-colors",
   purple:
-    "bg-indigo text-white font-semibold hover:bg-indigo-dim transition-colors",
+    "bg-indigo-dim text-white font-semibold hover:bg-indigo transition-colors",
   outline:
     "border border-border-bright bg-transparent text-fg hover:border-indigo hover:text-indigo-light transition-colors",
   ghost: "bg-transparent text-muted hover:text-fg transition-colors",
