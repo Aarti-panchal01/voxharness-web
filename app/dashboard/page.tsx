@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Timer,
@@ -11,13 +12,14 @@ import {
   Check,
   CheckCircle2,
   XCircle,
+  Inbox,
 } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { ScoreRing } from "@/components/score-ring";
 import { MetricCard } from "@/components/metric-card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { TEST_RUNS, fmtTime, langLabel } from "@/lib/mock";
 import { type TestRun, type Turn } from "@/lib/types";
@@ -369,7 +371,7 @@ function SummaryStat({
  * page                                                               *
  * ------------------------------------------------------------------ */
 export default function DashboardPage() {
-  const [selectedId, setSelectedId] = useState<string>(TEST_RUNS[0].id);
+  const [selectedId, setSelectedId] = useState<string>(TEST_RUNS[0]?.id ?? "");
   const selected = TEST_RUNS.find((r) => r.id === selectedId) ?? TEST_RUNS[0];
 
   return (
@@ -380,6 +382,9 @@ export default function DashboardPage() {
         {/* subtle grid backdrop */}
         <div className="pointer-events-none absolute inset-0 bg-grid bg-grid-fade opacity-60" />
 
+        {TEST_RUNS.length === 0 || !selected ? (
+          <EmptyRuns />
+        ) : (
         <div className="relative mx-auto flex max-w-6xl flex-col px-4 py-8 sm:px-6 lg:flex-row lg:gap-8 lg:py-10">
           {/* ---------- MOBILE: horizontal chip row ---------- */}
           <div className="lg:hidden">
@@ -432,9 +437,36 @@ export default function DashboardPage() {
             </AnimatePresence>
           </section>
         </div>
+        )}
       </main>
 
       <SiteFooter />
+    </div>
+  );
+}
+
+function EmptyRuns() {
+  return (
+    <div className="relative mx-auto flex max-w-2xl flex-col items-center px-6 py-24 text-center sm:py-32">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="flex flex-col items-center"
+      >
+        <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-border bg-surface glow-neon">
+          <Inbox className="h-8 w-8 text-neon" />
+        </div>
+        <h1 className="mt-8 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
+          No test runs yet
+        </h1>
+        <p className="mt-3 max-w-sm text-muted">
+          Run your first test to see results here.
+        </p>
+        <Link href="/new" className={cn(buttonVariants("primary", "lg"), "mt-8")}>
+          Run a test
+        </Link>
+      </motion.div>
     </div>
   );
 }

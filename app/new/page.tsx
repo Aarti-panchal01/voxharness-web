@@ -6,8 +6,7 @@ import { motion } from "framer-motion";
 import {
   PhoneOutgoing,
   PhoneIncoming,
-  Copy,
-  Check,
+  Settings,
   Play,
   Phone,
 } from "lucide-react";
@@ -256,22 +255,9 @@ function OutboundCard() {
   );
 }
 
-const INBOUND_NUMBER = "+1 (555) 019-8847";
-
 function InboundCard() {
-  const [language, setLanguage] = React.useState<Language>("hindi");
+  const [language, setLanguage] = React.useState<Language>("english");
   const [scenario, setScenario] = React.useState(DEFAULT_SCENARIO);
-  const [copied, setCopied] = React.useState(false);
-
-  const copyNumber = React.useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(INBOUND_NUMBER);
-    } catch {
-      /* clipboard may be unavailable — still show feedback */
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  }, []);
 
   return (
     <Card className="flex h-full flex-col">
@@ -293,42 +279,19 @@ function InboundCard() {
       </CardHeader>
 
       <CardContent className="flex flex-1 flex-col gap-5">
-        {/* Call-this-number block */}
+        {/* The inbound number is your own Twilio number, configured per deployment. */}
         <div className="rounded-xl border border-purple/30 bg-purple/5 p-4">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-purple-light/80">
-                Call this number
-              </p>
-              <p className="mt-1.5 font-mono text-xl font-semibold tracking-tight text-fg sm:text-2xl">
-                {INBOUND_NUMBER}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={copyNumber}
-              aria-label="Copy phone number"
-              className={cn(
-                "flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm transition-all",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple/50",
-                copied
-                  ? "border-neon/50 bg-neon/10 text-neon"
-                  : "border-border-bright bg-surface-2 text-muted hover:border-purple hover:text-purple-light",
-              )}
-            >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4" />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4" />
-                  Copy
-                </>
-              )}
-            </button>
+          <p className="text-xs font-medium uppercase tracking-wide text-purple-light/80">
+            Call this number
+          </p>
+          <div className="mt-2 flex items-center gap-2 text-fg">
+            <Settings className="h-4 w-4 shrink-0 text-purple-light" />
+            <p className="text-sm font-medium">Configure your Twilio number in settings</p>
           </div>
+          <p className="mt-1.5 text-xs text-muted">
+            Point your Twilio inbound number&apos;s Media Streams webhook at your voxharness
+            server, and it will appear here.
+          </p>
         </div>
 
         <LanguageSelector value={language} onChange={setLanguage} />
