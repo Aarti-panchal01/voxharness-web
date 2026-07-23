@@ -20,7 +20,7 @@ import { Gauge } from "@/components/gauge";
 import { Confetti } from "@/components/confetti";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useTestStream } from "@/lib/use-test-stream";
+import { useLiveTest } from "@/lib/use-live-test";
 import { cn } from "@/lib/utils";
 
 const SCENARIO = "basic-hindi-kyc";
@@ -35,7 +35,7 @@ const PHASE_LABEL: Record<string, string> = {
 
 export default function LiveTestPage() {
   const { id } = useParams<{ id: string }>();
-  const s = useTestStream({ auto: true });
+  const s = useLiveTest(id);
 
   const isDone = s.phase === "done";
   const isLive = s.phase === "live";
@@ -68,7 +68,7 @@ export default function LiveTestPage() {
         }}
       />
 
-      <TopBar id={id} phase={s.phase} isDone={isDone} />
+      <TopBar id={id} phase={s.phase} isDone={isDone} source={s.source} />
 
       <main className="relative mx-auto max-w-[1400px] px-4 pb-28 pt-6 sm:px-6">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_1fr_320px]">
@@ -123,10 +123,12 @@ function TopBar({
   id,
   phase,
   isDone,
+  source,
 }: {
   id: string;
   phase: string;
   isDone: boolean;
+  source: "connecting" | "live" | "simulated";
 }) {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-bg/70 backdrop-blur-xl">
@@ -160,6 +162,9 @@ function TopBar({
             </Badge>
           )}
           {isDone && <Badge variant="neutral">ENDED</Badge>}
+          <Badge variant={source === "live" ? "pass" : "purple"} title={source === "live" ? "Streaming from the voxharness server" : "Simulated demo run"}>
+            {source === "live" ? "LIVE · server" : "DEMO"}
+          </Badge>
           <span className="hidden items-center gap-1.5 font-mono text-xs text-muted sm:flex">
             <span className="text-purple-light">{SCENARIO}</span>
           </span>
