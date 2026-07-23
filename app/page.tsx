@@ -23,9 +23,6 @@ export default function LandingPage() {
         <StatsBar />
         <HowItWorks />
         <SiteFooter />
-        <p className="pb-8 text-center text-xs text-muted/70">
-          Made in Bengaluru. Tested on production voice AI.
-        </p>
       </div>
     </div>
   );
@@ -58,25 +55,25 @@ function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] text-muted"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-indigo" />
-            v0.1 · open source
+            Open source · v0.1
           </motion.span>
 
           <motion.h1
             variants={fade}
             className="mt-6 text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl"
           >
-            Test your voice agent.
+            Your voice agent is only
             <br />
-            Automatically.
+            as good as your last test.
           </motion.h1>
 
           <motion.p
             variants={fade}
             className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg"
           >
-            voxharness calls your agent, plays the customer in Hindi, Kannada,
-            Telugu, and Tamil, and scores every response.{" "}
-            <span className="text-fg">No human ever picks up the phone.</span>
+            voxharness calls it, plays the customer in Hindi, Kannada, Telugu,
+            and Tamil, and scores every response. Built by someone who got
+            tired of picking up their own test calls.
           </motion.p>
 
           <motion.div
@@ -130,7 +127,7 @@ function Terminal() {
           <span className="h-3 w-3 rounded-full bg-[#28c840]" />
         </div>
         <span className="absolute left-1/2 -translate-x-1/2 font-mono text-xs text-[#888]">
-          voxharness — zsh
+          voxharness
         </span>
       </div>
 
@@ -173,7 +170,7 @@ function Terminal() {
         <div>
           <span className={gray}>Latency:&nbsp;&nbsp;&nbsp;&nbsp; </span>
           <span className="text-white">755ms avg</span>
-          <span className={gray}> (budget: </span>
+          <span className={gray}> (budget </span>
           <span className="text-white">1400ms</span>
           <span className={gray}>) </span>
           <span className={G}>✓</span>
@@ -279,8 +276,8 @@ function ShotTurn({ who, text, ms }: { who: "caller" | "agent"; text: string; ms
 const STATS = [
   { num: "655ms", label: "fastest response" },
   { num: "5", label: "languages" },
-  { num: "69", label: "tests passing" },
-  { num: "sub-1.4s", label: "latency budget" },
+  { num: "69", label: "tests" },
+  { num: "sub-1.4s", label: "budget" },
 ];
 
 function StatsBar() {
@@ -308,20 +305,20 @@ const STEPS = [
   {
     icon: Phone,
     step: "01",
-    title: "Point voxharness at your agent's number",
-    body: "Pick a scenario and a language — Hindi, Kannada, Telugu, Tamil, or English.",
+    title: "Point voxharness at your agent",
+    body: "Give it a phone number, a scenario, and a language — Hindi, Kannada, Telugu, Tamil, or English.",
   },
   {
     icon: PhoneCall,
     step: "02",
-    title: "It plays the customer. Your agent responds.",
-    body: "TTS speaks each line, STT hears the reply, turn by turn. No human ever picks up.",
+    title: "It has the conversation for you",
+    body: "TTS speaks each customer line, STT hears the reply, turn by turn. No human ever picks up.",
   },
   {
     icon: BarChart3,
     step: "03",
-    title: "You get a scorecard. Latency. Repeats. Naturalness.",
-    body: "One PASS/FAIL verdict, plus a non-zero exit code the moment something regresses.",
+    title: "Read your scorecard",
+    body: "Latency, repeats, naturalness — one PASS/FAIL verdict, plus a non-zero exit code on regression.",
   },
 ];
 
