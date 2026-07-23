@@ -64,6 +64,9 @@ export default function LandingPage() {
         <FinalCTA />
       </main>
       <SiteFooter />
+      <p className="pb-8 text-center text-xs text-muted/70">
+        Made in Bengaluru. Tested on production voice AI.
+      </p>
     </div>
   );
 }
@@ -74,11 +77,8 @@ export default function LandingPage() {
 function Hero() {
   return (
     <section className="relative overflow-hidden">
-      {/* grid backdrop */}
-      <div className="pointer-events-none absolute inset-0 bg-grid bg-grid-fade" />
-      {/* soft neon aura */}
-      <div className="pointer-events-none absolute left-1/2 top-[-10%] h-[420px] w-[720px] max-w-[95vw] -translate-x-1/2 rounded-full bg-neon/10 blur-[120px]" />
-      <div className="pointer-events-none absolute right-[8%] top-[30%] hidden h-[300px] w-[300px] rounded-full bg-purple/10 blur-[110px] lg:block" />
+      {/* solid dark background; only a faint purple depth glow, no grid, no neon */}
+      <div className="pointer-events-none absolute right-[8%] top-[24%] hidden h-[320px] w-[320px] rounded-full bg-purple/10 blur-[120px] lg:block" />
 
       <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pb-28 sm:pt-28">
         <motion.div
@@ -88,11 +88,8 @@ function Hero() {
           className="flex flex-col items-center text-center"
         >
           <motion.div variants={fadeUp} custom={0}>
-            <Badge variant="live" className="px-3 py-1 text-[11px]">
-              <span className="relative mr-0.5 flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-neon opacity-75 animate-pulse-live" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-neon" />
-              </span>
+            <Badge variant="neutral" className="px-3 py-1 text-[11px]">
+              <span className="mr-0.5 inline-block h-1.5 w-1.5 rounded-full bg-purple" />
               v0.1 · open source
             </Badge>
           </motion.div>
@@ -102,8 +99,7 @@ function Hero() {
             custom={1}
             className="mt-6 max-w-4xl text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
           >
-            Stop manually picking up{" "}
-            <span className="text-neon text-glow-neon">your own test calls</span>
+            I got tired of calling my own agent to test it.
           </motion.h1>
 
           <motion.p
@@ -111,12 +107,10 @@ function Hero() {
             custom={2}
             className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg"
           >
-            voxharness automatically tests your voice AI agent over real phone
-            calls. Measures{" "}
-            <span className="text-fg">latency</span>,{" "}
-            <span className="text-fg">repetition</span>, and{" "}
-            <span className="text-fg">naturalness</span> — so you ship with
-            proof, not vibes.
+            So I built voxharness. It calls your voice agent, plays the customer
+            in Hindi/Kannada/Telugu/Tamil, and scores every response.{" "}
+            <span className="text-fg">Zero humans.</span> Built from shipping
+            production voice AI at Inverix.
           </motion.p>
 
           <motion.div
@@ -150,7 +144,7 @@ function Hero() {
             custom={4}
             className="mt-6 font-mono text-xs text-muted"
           >
-            <span className="text-neon">$</span> 5 languages · 64 tests passing ·
+            <span className="text-muted">$</span> 5 languages · 69 tests passing ·
             sub-1.4s latency budget
           </motion.p>
         </motion.div>
@@ -273,7 +267,6 @@ function LiveDemo() {
               <div className="border-b border-border p-5 lg:border-b-0 lg:border-r">
                 {/* waveform / connecting state */}
                 <div className="relative flex h-24 items-center justify-center overflow-hidden rounded-xl border border-border bg-bg/60">
-                  <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
                   {connecting ? (
                     <div className="relative flex flex-col items-center gap-2">
                       <div className="flex items-center gap-2 font-mono text-sm text-muted">
@@ -518,20 +511,20 @@ const STEPS = [
   {
     icon: Phone,
     step: "01",
-    title: "Give us your agent's number",
-    body: "voxharness calls your voice AI agent (or your agent calls voxharness). Pick a scenario and language — Hindi, Kannada, Telugu, Tamil, or English.",
+    title: "Point voxharness at your agent's number",
+    body: "Pick a scenario and a language — Hindi, Kannada, Telugu, Tamil, or English.",
   },
   {
     icon: PhoneCall,
     step: "02",
-    title: "voxharness plays the customer",
-    body: "It speaks each customer line with TTS, listens to your agent's reply with STT, and drives the whole conversation turn by turn. No human ever picks up.",
+    title: "It plays the customer. Your agent responds.",
+    body: "TTS speaks each line, STT hears the reply, turn by turn. No human ever picks up.",
   },
   {
     icon: BarChart3,
     step: "03",
-    title: "See your scorecard instantly",
-    body: "Per-turn latency vs. budget, repetition detection, and a naturalness score — rolled into one PASS/FAIL verdict you can trust.",
+    title: "You get a scorecard. Latency. Repeats. Naturalness.",
+    body: "One PASS/FAIL verdict, plus a non-zero exit code the moment something regresses.",
   },
 ];
 
@@ -548,12 +541,8 @@ function HowItWorks() {
         transition={{ duration: 0.7, ease: EASE }}
         className="mb-12 text-center"
       >
-        <span className="font-mono text-xs uppercase tracking-widest text-purple-light">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
           How it works
-        </span>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-          Three steps to a{" "}
-          <span className="text-neon text-glow-neon">green build</span>
         </h2>
       </motion.div>
 
@@ -569,7 +558,7 @@ function HowItWorks() {
             <Card className="group h-full transition-colors hover:border-border-bright">
               <CardContent className="flex h-full flex-col p-6">
                 <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface-2 text-neon transition-all group-hover:border-neon/50 group-hover:glow-neon">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted transition-colors group-hover:border-border-bright group-hover:text-fg">
                     <s.icon className="h-5 w-5" />
                   </div>
                   <span className="font-mono text-2xl font-bold text-border-bright">
@@ -595,16 +584,15 @@ function HowItWorks() {
  * 4) STATS BAR                                                       *
  * ================================================================== */
 const STATS = [
-  { value: 655, suffix: "ms", label: "fastest latency measured", color: "neon" },
-  { value: 5, suffix: "", label: "languages (4 Indian + English)", color: "purple" },
-  { value: 64, suffix: "", label: "tests passing", color: "neon" },
-  { value: 1.4, suffix: "s", label: "latency budget", prefix: "sub-", decimals: 1, color: "purple" },
+  { value: 655, suffix: "ms", label: "fastest response measured on a real call", color: "neon" },
+  { value: 5, suffix: "", label: "Indian languages supported", color: "purple" },
+  { value: 69, suffix: "", label: "tests passing in CI", color: "neon" },
+  { value: 1.4, suffix: "s", label: "latency budget that actually matters", prefix: "sub-", decimals: 1, color: "purple" },
 ] as const;
 
 function StatsBar() {
   return (
     <section className="relative overflow-hidden border-y border-border bg-surface/40">
-      <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
       <div className="relative mx-auto grid max-w-6xl grid-cols-2 gap-px px-4 py-14 sm:px-6 md:grid-cols-4">
         {STATS.map((s, i) => (
           <StatTile key={s.label} {...s} index={i} />
@@ -686,8 +674,7 @@ function StatTile({
 function FinalCTA() {
   return (
     <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28">
-      <div className="pointer-events-none absolute inset-0 bg-grid bg-grid-fade opacity-60" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[640px] max-w-[95vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon/10 blur-[120px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[560px] max-w-[95vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple/10 blur-[120px]" />
 
       <motion.div
         initial={{ opacity: 0, y: 28 }}
@@ -696,12 +683,8 @@ function FinalCTA() {
         transition={{ duration: 0.7, ease: EASE }}
         className="relative mx-auto max-w-3xl text-center"
       >
-        <Badge variant="live" className="px-3 py-1 text-[11px]">
-          ● ship with proof
-        </Badge>
-        <h2 className="mt-6 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-          Your voice agent deserves{" "}
-          <span className="text-neon text-glow-neon">real tests</span>
+        <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+          Built because I was the one picking up the calls.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-base text-muted">
           Free, open source, and running in minutes. Stop dialing your own agent
