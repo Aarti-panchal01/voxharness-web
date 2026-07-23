@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 
-const COLORS = ["#00ff88", "#7c3aed", "#a78bfa", "#ffffff", "#ffcc4d"];
+const COLORS = ["#6366f1", "#6366f1", "#818cf8", "#ffffff", "#ffcc4d"];
 
 export function Confetti({ fire }: { fire: boolean }) {
   const [burst, setBurst] = useState(0);

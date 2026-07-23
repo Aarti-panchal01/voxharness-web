@@ -5,19 +5,25 @@
  * metrics, monospace numbers. Vercel dashboard x hacker terminal.    *
  * ------------------------------------------------------------------ */
 @theme {
-  --color-bg: #0a0a0a;
-  --color-surface: #0f0f11;
-  --color-surface-2: #16161a;
+  --color-bg: #0d0d0d;
+  --color-surface: #131316;
+  --color-surface-2: #17171b;
   --color-elevated: #1c1c21;
-  --color-border: #262629;
-  --color-border-bright: #34343a;
-  --color-muted: #8a8a94;
-  --color-fg: #ededf0;
+  --color-border: #242428;
+  --color-border-bright: #313138;
+  --color-muted: #888888;
+  --color-fg: #ffffff;
 
-  --color-neon: #00ff88;
-  --color-neon-dim: #00cc6e;
-  --color-purple: #7c3aed;
-  --color-purple-light: #a78bfa;
+  /* single brand accent: indigo */
+  --color-indigo: #6366f1;
+  --color-indigo-light: #818cf8;
+  --color-indigo-dim: #4f46e5;
+
+  /* semantic verdicts (functional only) */
+  --color-neon: #6366f1;
+  --color-neon-dim: #4f46e5;
+  --color-purple: #6366f1;
+  --color-purple-light: #818cf8;
   --color-danger: #ff4d6d;
   --color-warn: #ffcc4d;
 
@@ -76,21 +82,41 @@ body {
     mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
   }
 
+  /* glows recolored to indigo (kept subtle; landing avoids them entirely) */
   .glow-neon {
-    box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.4), 0 0 24px -4px rgba(0, 255, 136, 0.55);
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.35), 0 0 22px -6px rgba(99, 102, 241, 0.5);
   }
   .glow-purple {
-    box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.45), 0 0 30px -6px rgba(124, 58, 237, 0.6);
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.35), 0 0 26px -8px rgba(99, 102, 241, 0.5);
   }
   .text-glow-neon {
-    text-shadow: 0 0 18px rgba(0, 255, 136, 0.55);
+    text-shadow: none;
   }
   .text-glow-purple {
-    text-shadow: 0 0 18px rgba(167, 139, 250, 0.55);
+    text-shadow: none;
   }
 
   .ring-dot {
-    box-shadow: 0 0 12px 2px currentColor;
+    box-shadow: 0 0 8px 1px currentColor;
+  }
+
+  /* film-grain / noise overlay (apply to a fixed, full-screen div) */
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+  }
+
+  /* subtle star field for the hero */
+  .stars-bg {
+    background-image:
+      radial-gradient(1px 1px at 12% 24%, rgba(255, 255, 255, 0.22), transparent),
+      radial-gradient(1px 1px at 68% 18%, rgba(255, 255, 255, 0.16), transparent),
+      radial-gradient(1px 1px at 84% 52%, rgba(255, 255, 255, 0.18), transparent),
+      radial-gradient(1px 1px at 32% 66%, rgba(255, 255, 255, 0.14), transparent),
+      radial-gradient(1px 1px at 52% 40%, rgba(255, 255, 255, 0.12), transparent),
+      radial-gradient(1px 1px at 90% 80%, rgba(255, 255, 255, 0.12), transparent),
+      radial-gradient(1px 1px at 22% 88%, rgba(255, 255, 255, 0.12), transparent);
+    background-repeat: no-repeat;
   }
 }
 

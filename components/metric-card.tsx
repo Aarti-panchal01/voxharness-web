@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export type Verdict = "pass" | "warn" | "fail";
 
 const VERDICT = {
-  pass: { color: "#00ff88", label: "PASS" },
+  pass: { color: "#6366f1", label: "PASS" },
   warn: { color: "#ffcc4d", label: "WARN" },
   fail: { color: "#ff4d6d", label: "FAIL" },
 } as const;

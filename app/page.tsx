@@ -1,511 +1,253 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  motion,
-  useInView,
-  useMotionValue,
-  useTransform,
-  animate,
-  type Variants,
-} from "framer-motion";
-import {
-  Github,
-  Phone,
-  PhoneCall,
-  BarChart3,
-  ArrowRight,
-  Zap,
-  Repeat,
-  Sparkles,
-  Terminal,
-} from "lucide-react";
-
+import { motion } from "framer-motion";
+import { ArrowRight, BarChart3, Check, Github, Phone, PhoneCall } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { ScoreRing } from "@/components/score-ring";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Gauge } from "@/components/gauge";
-import { Waveform } from "@/components/waveform";
-import { Typewriter } from "@/components/typewriter";
-import { Confetti } from "@/components/confetti";
-import { useTestStream } from "@/lib/use-test-stream";
 import { LINKS } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
-/* ------------------------------------------------------------------ *
- * shared motion presets                                              *
- * ------------------------------------------------------------------ */
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: (i: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay: i * 0.09, ease: EASE },
-  }),
-};
-
-/* ================================================================== *
- * PAGE                                                               *
- * ================================================================== */
 export default function LandingPage() {
   return (
-    <div className="relative min-h-screen bg-bg text-fg">
-      <SiteNav />
-      <main>
+    <div className="relative min-h-screen overflow-hidden bg-bg text-fg">
+      {/* film-grain overlay across the whole page */}
+      <div className="noise-overlay pointer-events-none fixed inset-0 z-0" />
+      <div className="relative z-10">
+        <SiteNav />
         <Hero />
-        <LiveDemo />
-        <HowItWorks />
+        <ProductShot />
         <StatsBar />
-        <FinalCTA />
-      </main>
-      <SiteFooter />
-      <p className="pb-8 text-center text-xs text-muted/70">
-        Made in Bengaluru. Tested on production voice AI.
-      </p>
+        <HowItWorks />
+        <SiteFooter />
+        <p className="pb-8 text-center text-xs text-muted/70">
+          Made in Bengaluru. Tested on production voice AI.
+        </p>
+      </div>
     </div>
   );
 }
 
 /* ================================================================== *
- * 1) HERO                                                            *
+ * HERO                                                               *
  * ================================================================== */
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      {/* solid dark background; only a faint purple depth glow, no grid, no neon */}
-      <div className="pointer-events-none absolute right-[8%] top-[24%] hidden h-[320px] w-[320px] rounded-full bg-purple/10 blur-[120px] lg:block" />
+    <section className="relative flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center overflow-hidden px-4 py-20 text-center">
+      {/* subtle star field + a single faint indigo glow */}
+      <div className="stars-bg pointer-events-none absolute inset-0 opacity-70" />
+      <div className="pointer-events-none absolute left-1/2 top-[6%] h-[460px] w-[860px] max-w-[95vw] -translate-x-1/2 rounded-full bg-indigo/10 blur-[150px]" />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pb-28 sm:pt-28">
+      <FloatingCards />
+
+      <motion.div
+        initial="hidden"
+        animate="show"
+        variants={{ show: { transition: { staggerChildren: 0.09 } } }}
+        className="relative z-10 flex max-w-3xl flex-col items-center"
+      >
+        <motion.span
+          variants={fade}
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] text-muted"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-indigo" />
+          v0.1 · open source
+        </motion.span>
+
+        <motion.h1
+          variants={fade}
+          className="mt-7 text-balance text-5xl font-bold leading-[1.03] tracking-tight text-white sm:text-6xl md:text-7xl"
+        >
+          Test your voice agent.
+          <br />
+          Automatically.
+        </motion.h1>
+
+        <motion.p
+          variants={fade}
+          className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg"
+        >
+          voxharness calls your agent, plays the customer in Hindi, Kannada,
+          Telugu, and Tamil, and scores every response.{" "}
+          <span className="text-fg">No human ever picks up the phone.</span>
+        </motion.p>
+
         <motion.div
-          initial="hidden"
-          animate="show"
-          variants={{ show: { transition: { staggerChildren: 0.09 } } }}
-          className="flex flex-col items-center text-center"
+          variants={fade}
+          className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
         >
-          <motion.div variants={fadeUp} custom={0}>
-            <Badge variant="neutral" className="px-3 py-1 text-[11px]">
-              <span className="mr-0.5 inline-block h-1.5 w-1.5 rounded-full bg-purple" />
-              v0.1 · open source
-            </Badge>
-          </motion.div>
-
-          <motion.h1
-            variants={fadeUp}
-            custom={1}
-            className="mt-6 max-w-4xl text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
+          <Link href="/new" className={cn(buttonVariants("primary", "lg"), "group w-full rounded-lg sm:w-auto")}>
+            Get Started
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <a
+            href={LINKS.github}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(buttonVariants("outline", "lg"), "w-full rounded-lg sm:w-auto")}
           >
-            I got tired of calling my own agent to test it.
-          </motion.h1>
-
-          <motion.p
-            variants={fadeUp}
-            custom={2}
-            className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg"
-          >
-            So I built voxharness. It calls your voice agent, plays the customer
-            in Hindi/Kannada/Telugu/Tamil, and scores every response.{" "}
-            <span className="text-fg">Zero humans.</span> Built from shipping
-            production voice AI at Inverix.
-          </motion.p>
-
-          <motion.div
-            variants={fadeUp}
-            custom={3}
-            className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
-          >
-            <Link
-              href="/new"
-              className={cn(
-                buttonVariants("primary", "lg"),
-                "group w-full sm:w-auto",
-              )}
-            >
-              Start testing free
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-            <a
-              href={LINKS.github}
-              target="_blank"
-              rel="noreferrer"
-              className={cn(buttonVariants("outline", "lg"), "w-full sm:w-auto")}
-            >
-              <Github className="h-4 w-4" />
-              View on GitHub
-            </a>
-          </motion.div>
-
-          <motion.p
-            variants={fadeUp}
-            custom={4}
-            className="mt-6 font-mono text-xs text-muted"
-          >
-            <span className="text-muted">$</span> 5 languages · 69 tests passing ·
-            sub-1.4s latency budget
-          </motion.p>
+            <Github className="h-4 w-4" />
+            View on GitHub
+          </a>
         </motion.div>
-      </div>
-    </section>
-  );
-}
-
-/* ================================================================== *
- * 2) LIVE DEMO — the centerpiece                                     *
- * ================================================================== */
-function LiveDemo() {
-  const s = useTestStream({ auto: true, loop: true });
-  const {
-    phase,
-    turns,
-    activeSpeaker,
-    liveLatencyMs,
-    repetitionCount,
-    naturalness,
-    progress,
-    passed,
-  } = s;
-
-  const connecting = phase === "connecting" || phase === "ringing";
-  const isLive = phase === "live";
-  const isDone = phase === "done";
-
-  const phaseLabel =
-    phase === "connecting"
-      ? "connecting…"
-      : phase === "ringing"
-        ? "ringing…"
-        : phase === "live"
-          ? "in call"
-          : phase === "done"
-            ? passed
-              ? "call complete · passed"
-              : "call complete · failed"
-            : "idle";
-
-  const dotColor = isDone
-    ? passed
-      ? "bg-neon"
-      : "bg-danger"
-    : "bg-neon";
-
-  return (
-    <section
-      id="demo"
-      className="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24"
-    >
-      <Confetti fire={isDone && passed === true} />
-
-      <motion.div
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.7, ease: EASE }}
-        className="mb-10 text-center"
-      >
-        <span className="font-mono text-xs uppercase tracking-widest text-purple-light">
-          Live simulator
-        </span>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-          Watch a real test run{" "}
-          <span className="text-neon text-glow-neon">end to end</span>
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-muted sm:text-base">
-          This is exactly what happens when voxharness dials your agent — dialed,
-          scored, and verdicted. No hands.
-        </p>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 30, scale: 0.985 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.8, ease: EASE }}
-      >
-        <Card className="overflow-hidden border-border-bright/70 bg-surface/90 shadow-2xl shadow-black/40">
-          {/* terminal / browser chrome */}
-          <div className="flex items-center gap-3 border-b border-border bg-surface-2/80 px-4 py-3">
-            <div className="flex gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-danger/70" />
-              <span className="h-3 w-3 rounded-full bg-warn/70" />
-              <span className="h-3 w-3 rounded-full bg-neon/70" />
-            </div>
-            <div className="flex items-center gap-2 font-mono text-xs text-muted">
-              <Terminal className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">live call ·</span>
-              <span className="text-fg">basic-hindi-kyc</span>
-            </div>
-            <div className="ml-auto flex items-center gap-2">
-              <span
-                className={cn(
-                  "h-2 w-2 rounded-full ring-dot",
-                  dotColor,
-                  !isDone && "animate-pulse-live",
-                )}
-              />
-              <span
-                className={cn(
-                  "font-mono text-xs",
-                  isDone
-                    ? passed
-                      ? "text-neon"
-                      : "text-danger"
-                    : "text-neon",
-                )}
-              >
-                {phaseLabel}
-              </span>
-            </div>
-          </div>
-
-          <CardContent className="p-0">
-            <div className="grid gap-0 lg:grid-cols-[1.5fr_1fr]">
-              {/* LEFT — waveform + transcript */}
-              <div className="border-b border-border p-5 lg:border-b-0 lg:border-r">
-                {/* waveform / connecting state */}
-                <div className="relative flex h-24 items-center justify-center overflow-hidden rounded-xl border border-border bg-bg/60">
-                  {connecting ? (
-                    <div className="relative flex flex-col items-center gap-2">
-                      <div className="flex items-center gap-2 font-mono text-sm text-muted">
-                        <span className="h-2 w-2 rounded-full bg-neon ring-dot animate-pulse-live" />
-                        {phase === "connecting"
-                          ? "dialing agent"
-                          : "waiting for pickup"}
-                        <span className="animate-blink">_</span>
-                      </div>
-                    </div>
-                  ) : (
-                    <Waveform
-                      active={activeSpeaker !== null}
-                      bars={40}
-                      height={72}
-                      color={activeSpeaker === "agent" ? "#a78bfa" : "#00ff88"}
-                      className="relative w-full px-4"
-                    />
-                  )}
-                  {/* active speaker tag */}
-                  {isLive && activeSpeaker && (
-                    <span
-                      className={cn(
-                        "absolute bottom-2 right-3 font-mono text-[10px] uppercase tracking-widest",
-                        activeSpeaker === "agent"
-                          ? "text-purple-light"
-                          : "text-neon",
-                      )}
-                    >
-                      {activeSpeaker === "agent" ? "agent speaking" : "caller"}
-                    </span>
-                  )}
-                </div>
-
-                {/* transcript */}
-                <div className="mt-4 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-widest text-muted">
-                      transcript
-                    </span>
-                    <span className="font-mono text-[11px] text-muted">
-                      {turns.length}/3 turns
-                    </span>
-                  </div>
-
-                  <div className="min-h-[184px] space-y-3">
-                    {turns.length === 0 && (
-                      <p className="font-mono text-xs text-muted/60">
-                        awaiting first exchange…
-                      </p>
-                    )}
-                    {turns.map((t) => (
-                      <div key={t.index} className="space-y-1.5">
-                        {/* user line */}
-                        <div className="flex items-start gap-2">
-                          <span className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
-                            you
-                          </span>
-                          <p className="text-sm leading-snug text-fg/90">
-                            {t.userText}
-                          </p>
-                        </div>
-
-                        {/* agent line */}
-                        <div className="flex items-start gap-2">
-                          <span className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-purple-light">
-                            bot
-                          </span>
-                          {t.agentText === null ? (
-                            <span className="inline-flex items-center gap-1 pt-0.5">
-                              <span className="h-1.5 w-1.5 animate-pulse-live rounded-full bg-purple-light" />
-                              <span className="h-1.5 w-1.5 animate-pulse-live rounded-full bg-purple-light [animation-delay:150ms]" />
-                              <span className="h-1.5 w-1.5 animate-pulse-live rounded-full bg-purple-light [animation-delay:300ms]" />
-                            </span>
-                          ) : (
-                            <p className="flex flex-1 flex-wrap items-baseline gap-x-2 text-sm leading-snug text-purple-light">
-                              <Typewriter
-                                key={`tw-${t.index}`}
-                                text={t.agentText}
-                                speed={20}
-                                cursor
-                              />
-                              {t.latencyMs !== null && (
-                                <Badge
-                                  variant={t.latencyPass ? "pass" : "fail"}
-                                  className="shrink-0 px-1.5 py-0 text-[10px]"
-                                >
-                                  {t.latencyMs}ms
-                                </Badge>
-                              )}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* RIGHT — live metrics */}
-              <div className="flex flex-col gap-4 p-5">
-                {/* verdict / gauge */}
-                {isDone ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.85 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                    className={cn(
-                      "flex flex-col items-center justify-center rounded-xl border p-6",
-                      passed
-                        ? "border-neon/40 bg-neon/5 glow-neon"
-                        : "border-danger/40 bg-danger/5",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "font-mono text-5xl font-bold tracking-tight",
-                        passed ? "text-neon text-glow-neon" : "text-danger",
-                      )}
-                    >
-                      {passed ? "PASS" : "FAIL"}
-                    </span>
-                    <span className="mt-1 text-xs text-muted">
-                      {passed
-                        ? "all turns within budget · 0 repeats"
-                        : "budget or repetition violation"}
-                    </span>
-                  </motion.div>
-                ) : (
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-bg/40 p-4">
-                    <span className="mb-2 font-mono text-[11px] uppercase tracking-widest text-muted">
-                      live latency
-                    </span>
-                    <Gauge
-                      value={liveLatencyMs}
-                      min={0}
-                      max={2000}
-                      budget={1400}
-                      unit="ms"
-                      label="budget 1400ms"
-                      size={190}
-                    />
-                  </div>
-                )}
-
-                {/* metric mini-strip */}
-                <div className="grid grid-cols-3 gap-3">
-                  <LiveStat
-                    icon={Zap}
-                    label="latency"
-                    value={liveLatencyMs > 0 ? liveLatencyMs : "—"}
-                    unit={liveLatencyMs > 0 ? "ms" : undefined}
-                    color={
-                      liveLatencyMs > 0 && liveLatencyMs > 1400
-                        ? "#ff4d6d"
-                        : "#00ff88"
-                    }
-                  />
-                  <LiveStat
-                    icon={Sparkles}
-                    label="natural"
-                    value={naturalness > 0 ? naturalness : "—"}
-                    unit={naturalness > 0 ? "%" : undefined}
-                    color="#a78bfa"
-                  />
-                  <LiveStat
-                    icon={Repeat}
-                    label="repeats"
-                    value={repetitionCount}
-                    color={repetitionCount > 0 ? "#ffcc4d" : "#00ff88"}
-                  />
-                </div>
-
-                {/* progress */}
-                <div className="mt-auto">
-                  <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-muted">
-                    <span>progress</span>
-                    <span>{Math.round(progress * 100)}%</span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
-                    <motion.div
-                      className={cn(
-                        "h-full rounded-full",
-                        isDone && !passed ? "bg-danger" : "bg-neon",
-                      )}
-                      animate={{ width: `${progress * 100}%` }}
-                      transition={{ ease: EASE, duration: 0.5 }}
-                      style={{
-                        boxShadow:
-                          isDone && !passed
-                            ? "0 0 10px #ff4d6d"
-                            : "0 0 10px #00ff88",
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
       </motion.div>
     </section>
   );
 }
 
-function LiveStat({
-  icon: Icon,
-  label,
-  value,
-  unit,
-  color,
-}: {
-  icon: typeof Zap;
-  label: string;
-  value: string | number;
-  unit?: string;
-  color: string;
-}) {
+const fade = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+};
+
+/* Floating scorecard chips scattered around the hero (desktop only). */
+const CHIPS = [
+  { node: <><span className="text-fg">642ms</span> <Check className="inline h-3.5 w-3.5 text-indigo" /></>, pos: "left-[11%] top-[24%]", dur: 6 },
+  { node: <><span className="text-muted">naturalness</span> <span className="text-fg">89</span></>, pos: "right-[9%] top-[20%]", dur: 7 },
+  { node: <><span className="text-fg">Hindi</span> <span className="text-muted">हिन्दी</span></>, pos: "left-[8%] top-[58%]", dur: 6.5 },
+  { node: <><span className="text-fg">0</span> <span className="text-muted">repeats</span></>, pos: "right-[10%] top-[60%]", dur: 5.6 },
+  { node: <span className="font-semibold text-indigo-light">PASS</span>, pos: "left-[46%] top-[80%]", dur: 7.4 },
+];
+
+function FloatingCards() {
   return (
-    <div className="rounded-lg border border-border bg-bg/40 p-3">
-      <div className="flex items-center gap-1.5 text-muted">
-        <Icon className="h-3 w-3" />
-        <span className="text-[10px] uppercase tracking-wider">{label}</span>
-      </div>
-      <div className="mt-1.5 flex items-baseline gap-0.5">
-        <span
-          className="font-mono text-lg font-bold tracking-tight"
-          style={{ color }}
+    <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
+      {CHIPS.map((c, i) => (
+        <motion.div
+          key={i}
+          className={cn(
+            "absolute rounded-lg border border-border bg-surface/90 px-3 py-2 font-mono text-sm shadow-lg shadow-black/40 backdrop-blur",
+            c.pos,
+          )}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
+          transition={{
+            opacity: { duration: 0.6, delay: 0.3 + i * 0.12 },
+            scale: { duration: 0.6, delay: 0.3 + i * 0.12 },
+            y: { duration: c.dur, repeat: Infinity, repeatType: "mirror", ease: "easeInOut", delay: i * 0.4 },
+          }}
         >
-          {value}
-        </span>
-        {unit && <span className="font-mono text-[11px] text-muted">{unit}</span>}
-      </div>
+          {c.node}
+        </motion.div>
+      ))}
     </div>
   );
 }
 
 /* ================================================================== *
- * 3) HOW IT WORKS                                                    *
+ * PRODUCT SHOT — dashboard scorecard in a browser frame              *
+ * ================================================================== */
+function ProductShot() {
+  return (
+    <section className="relative px-4 pb-24 sm:pb-28">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.8, ease: EASE }}
+        className="mx-auto w-full max-w-4xl"
+      >
+        <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-2xl shadow-black/60">
+          {/* browser chrome */}
+          <div className="flex items-center gap-2 border-b border-border bg-surface-2 px-4 py-3">
+            <span className="h-3 w-3 rounded-full bg-border-bright" />
+            <span className="h-3 w-3 rounded-full bg-border-bright" />
+            <span className="h-3 w-3 rounded-full bg-border-bright" />
+            <div className="ml-3 flex-1 truncate rounded-md bg-bg/60 px-3 py-1 text-center font-mono text-xs text-muted">
+              voxharness.app/dashboard
+            </div>
+          </div>
+
+          {/* faux dashboard */}
+          <div className="p-6 sm:p-8">
+            <div className="mb-6 flex items-center justify-between">
+              <div>
+                <div className="font-mono text-lg font-semibold text-fg">basic-hindi-kyc</div>
+                <div className="mt-0.5 text-xs text-muted">hindi · 2 turns · just now</div>
+              </div>
+              <span className="rounded-full border border-indigo/40 bg-indigo/10 px-2.5 py-0.5 font-mono text-xs text-indigo-light">
+                PASS
+              </span>
+            </div>
+
+            <div className="flex flex-col items-center gap-7 md:flex-row md:items-center">
+              <ScoreRing status="pass" label="PASS" sublabel="overall" size={150} stroke={12} />
+              <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
+                <ShotTile label="Latency" value="902" unit="ms" ok />
+                <ShotTile label="Repetition" value="0" unit="repeats" ok />
+                <ShotTile label="Naturalness" value="92" unit="/100" ok />
+              </div>
+            </div>
+
+            <div className="mt-7 space-y-3 border-t border-border pt-6">
+              <ShotTurn who="caller" text="Namaste, mera naam Aarti hai" ms="909ms" />
+              <ShotTurn who="agent" text="Namaste! Main aapki kaise madad kar sakti hoon?" ms="895ms" />
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+function ShotTile({ label, value, unit, ok }: { label: string; value: string; unit: string; ok?: boolean }) {
+  return (
+    <div className="rounded-xl border border-border bg-surface-2 p-4">
+      <div className="text-[11px] uppercase tracking-wider text-muted">{label}</div>
+      <div className="mt-2 flex items-baseline gap-1">
+        <span className={cn("font-mono text-2xl font-bold", ok ? "text-indigo-light" : "text-fg")}>{value}</span>
+        <span className="font-mono text-xs text-muted">{unit}</span>
+      </div>
+    </div>
+  );
+}
+
+function ShotTurn({ who, text, ms }: { who: "caller" | "agent"; text: string; ms: string }) {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <div className="min-w-0">
+        <span className="mr-2 font-mono text-[10px] uppercase tracking-wider text-muted">{who}</span>
+        <span className="text-sm text-fg">{text}</span>
+      </div>
+      <span className="shrink-0 font-mono text-xs text-indigo-light">{ms}</span>
+    </div>
+  );
+}
+
+/* ================================================================== *
+ * STATS BAR                                                          *
+ * ================================================================== */
+const STATS = [
+  { num: "655ms", label: "fastest response" },
+  { num: "5", label: "languages" },
+  { num: "69", label: "tests passing" },
+  { num: "sub-1.4s", label: "latency budget" },
+];
+
+function StatsBar() {
+  return (
+    <section className="border-y border-border bg-surface/30">
+      <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-5 gap-y-4 px-4 py-10 sm:gap-x-8">
+        {STATS.map((s, i) => (
+          <div key={s.num} className="flex items-center gap-5 sm:gap-8">
+            <div className="text-center">
+              <div className="font-mono text-2xl font-bold text-white sm:text-3xl">{s.num}</div>
+              <div className="mt-1 text-xs text-muted">{s.label}</div>
+            </div>
+            {i < STATS.length - 1 && <span className="hidden text-border-bright sm:inline">·</span>}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ================================================================== *
+ * HOW IT WORKS                                                       *
  * ================================================================== */
 const STEPS = [
   {
@@ -530,186 +272,38 @@ const STEPS = [
 
 function HowItWorks() {
   return (
-    <section
-      id="how"
-      className="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
+    <section className="mx-auto max-w-5xl px-4 py-24 sm:py-28">
+      <motion.h2
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.7, ease: EASE }}
-        className="mb-12 text-center"
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.6, ease: EASE }}
+        className="mb-12 text-center text-3xl font-bold tracking-tight text-white sm:text-4xl"
       >
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          How it works
-        </h2>
-      </motion.div>
+        How it works
+      </motion.h2>
 
       <div className="grid gap-5 md:grid-cols-3">
         {STEPS.map((s, i) => (
           <motion.div
             key={s.step}
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, delay: i * 0.12, ease: EASE }}
+            className="rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-border-bright"
           >
-            <Card className="group h-full transition-colors hover:border-border-bright">
-              <CardContent className="flex h-full flex-col p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted transition-colors group-hover:border-border-bright group-hover:text-fg">
-                    <s.icon className="h-5 w-5" />
-                  </div>
-                  <span className="font-mono text-2xl font-bold text-border-bright">
-                    {s.step}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-lg font-semibold tracking-tight">
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {s.body}
-                </p>
-              </CardContent>
-            </Card>
+            <div className="flex items-center justify-between">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-indigo/30 bg-indigo/10 text-indigo-light">
+                <s.icon className="h-5 w-5" />
+              </div>
+              <span className="font-mono text-2xl font-bold text-border-bright">{s.step}</span>
+            </div>
+            <h3 className="mt-5 text-lg font-semibold leading-snug tracking-tight text-fg">{s.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
           </motion.div>
         ))}
       </div>
-    </section>
-  );
-}
-
-/* ================================================================== *
- * 4) STATS BAR                                                       *
- * ================================================================== */
-const STATS = [
-  { value: 655, suffix: "ms", label: "fastest response measured on a real call", color: "neon" },
-  { value: 5, suffix: "", label: "Indian languages supported", color: "purple" },
-  { value: 69, suffix: "", label: "tests passing in CI", color: "neon" },
-  { value: 1.4, suffix: "s", label: "latency budget that actually matters", prefix: "sub-", decimals: 1, color: "purple" },
-] as const;
-
-function StatsBar() {
-  return (
-    <section className="relative overflow-hidden border-y border-border bg-surface/40">
-      <div className="relative mx-auto grid max-w-6xl grid-cols-2 gap-px px-4 py-14 sm:px-6 md:grid-cols-4">
-        {STATS.map((s, i) => (
-          <StatTile key={s.label} {...s} index={i} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function StatTile({
-  value,
-  suffix,
-  prefix,
-  label,
-  color,
-  decimals = 0,
-  index,
-}: {
-  value: number;
-  suffix: string;
-  prefix?: string;
-  label: string;
-  color: "neon" | "purple";
-  decimals?: number;
-  index: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const count = useMotionValue(0);
-  const rounded = useTransform(count, (v) => v.toFixed(decimals));
-  const [display, setDisplay] = useState("0");
-
-  useEffect(() => {
-    const unsub = rounded.on("change", (v) => setDisplay(v));
-    return () => unsub();
-  }, [rounded]);
-
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(count, value, {
-      duration: 1.4,
-      delay: index * 0.1,
-      ease: EASE,
-    });
-    return () => controls.stop();
-  }, [inView, value, count, index]);
-
-  const textColor = color === "neon" ? "text-neon" : "text-purple-light";
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: EASE }}
-      className="flex flex-col items-center px-4 py-4 text-center"
-    >
-      <span
-        className={cn(
-          "font-mono text-4xl font-bold tracking-tight sm:text-5xl",
-          textColor,
-          color === "neon" && "text-glow-neon",
-        )}
-      >
-        {prefix}
-        {display}
-        {suffix}
-      </span>
-      <span className="mt-2 text-xs leading-snug text-muted sm:text-sm">
-        {label}
-      </span>
-    </motion.div>
-  );
-}
-
-/* ================================================================== *
- * 5) FINAL CTA                                                       *
- * ================================================================== */
-function FinalCTA() {
-  return (
-    <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[560px] max-w-[95vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple/10 blur-[120px]" />
-
-      <motion.div
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.7, ease: EASE }}
-        className="relative mx-auto max-w-3xl text-center"
-      >
-        <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-          Built because I was the one picking up the calls.
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl text-base text-muted">
-          Free, open source, and running in minutes. Stop dialing your own agent
-          at midnight — let voxharness do it.
-        </p>
-
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link
-            href="/new"
-            className={cn(buttonVariants("primary", "lg"), "group w-full sm:w-auto")}
-          >
-            Start testing free
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-          <a
-            href={LINKS.github}
-            target="_blank"
-            rel="noreferrer"
-            className={cn(buttonVariants("outline", "lg"), "w-full sm:w-auto")}
-          >
-            <Github className="h-4 w-4" />
-            View on GitHub
-          </a>
-        </div>
-      </motion.div>
     </section>
   );
 }

@@ -12,7 +12,7 @@ export function SiteFooter() {
               href={LINKS.portfolio}
               target="_blank"
               rel="noreferrer"
-              className="font-medium text-neon underline-offset-4 transition-colors hover:text-[#4dffae] hover:underline"
+              className="font-medium text-neon underline-offset-4 transition-colors hover:text-indigo-light hover:underline"
             >
               Aarti Panchal
             </a>

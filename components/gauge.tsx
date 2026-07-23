@@ -29,7 +29,7 @@ export function Gauge({
   const frac = clamp((value - min) / (max - min), 0, 1);
   const semi = Math.PI * R;
   const over = value > budget;
-  const color = over ? "#ff4d6d" : "#00ff88";
+  const color = over ? "#ff4d6d" : "#6366f1";
   const arc = `M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}`;
   const needleAngle = (frac - 0.5) * 180;
 

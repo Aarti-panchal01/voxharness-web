@@ -14,7 +14,7 @@ interface WaveformProps {
 export function Waveform({
   active,
   bars = 32,
-  color = "#00ff88",
+  color = "#6366f1",
   className,
   height = 96,
 }: WaveformProps) {

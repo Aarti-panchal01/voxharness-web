@@ -15,9 +15,9 @@ interface ScoreRingProps {
 }
 
 const COLORS = {
-  pass: "#00ff88",
+  pass: "#6366f1",
   fail: "#ff4d6d",
-  running: "#7c3aed",
+  running: "#6366f1",
 } as const;
 
 export function ScoreRing({

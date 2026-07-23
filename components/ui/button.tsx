@@ -6,11 +6,11 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-neon text-black font-semibold hover:bg-[#4dffae] hover:glow-neon transition-all",
+    "bg-indigo text-white font-semibold hover:bg-indigo-dim transition-colors",
   purple:
-    "bg-purple text-white font-semibold hover:bg-[#8b52f0] hover:glow-purple transition-all",
+    "bg-indigo text-white font-semibold hover:bg-indigo-dim transition-colors",
   outline:
-    "border border-border-bright bg-transparent text-fg hover:border-neon hover:text-neon transition-colors",
+    "border border-border-bright bg-transparent text-fg hover:border-indigo hover:text-indigo-light transition-colors",
   ghost: "bg-transparent text-muted hover:text-fg transition-colors",
 };
 

@@ -15,7 +15,7 @@ export function Sparkline({
   data,
   width = 120,
   height = 36,
-  color = "#00ff88",
+  color = "#6366f1",
   className,
 }: SparklineProps) {
   const id = useId();
