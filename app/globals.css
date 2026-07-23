@@ -44,7 +44,7 @@ body {
 }
 
 ::selection {
-  background: rgba(0, 255, 136, 0.25);
+  background: rgba(99, 102, 241, 0.25);
   color: #eafff4;
 }
 
@@ -146,7 +146,7 @@ body {
   100% { background-position: 200% 0; }
 }
 .animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.12), transparent);
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.12), transparent);
   background-size: 200% 100%;
   animation: shimmer 2.4s linear infinite;
 }

@@ -62,7 +62,7 @@ export default function LiveTestPage() {
         style={{
           background: isDone
             ? s.passed
-              ? "radial-gradient(60% 100% at 50% 0%, rgba(0,255,136,0.16), transparent 70%)"
+              ? "radial-gradient(60% 100% at 50% 0%, rgba(99,102,241,0.16), transparent 70%)"
               : "radial-gradient(60% 100% at 50% 0%, rgba(255,77,109,0.16), transparent 70%)"
             : "radial-gradient(60% 100% at 50% 0%, rgba(124,58,237,0.14), transparent 70%)",
         }}
@@ -208,11 +208,11 @@ function LeftPanel({
 
   const waveColor = isDone
     ? passed
-      ? "#00ff88"
+      ? "#6366f1"
       : "#ff4d6d"
     : activeSpeaker === "agent"
-      ? "#a78bfa"
-      : "#00ff88";
+      ? "#818cf8"
+      : "#6366f1";
 
   return (
     <motion.section
@@ -645,7 +645,7 @@ function ProgressBar({ progress }: { progress: number }) {
       <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-surface-2">
         <motion.div
           className="absolute inset-y-0 left-0 rounded-full bg-neon"
-          style={{ boxShadow: "0 0 12px rgba(0,255,136,0.6)" }}
+          style={{ boxShadow: "0 0 12px rgba(99,102,241,0.6)" }}
           initial={{ width: 0 }}
           animate={{ width: `${pct}%` }}
           transition={{ type: "spring", stiffness: 80, damping: 18 }}
