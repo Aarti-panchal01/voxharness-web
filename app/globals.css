@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * voxharness design tokens — dark, neon-green live, electric-purple  *
+ * metrics, monospace numbers. Vercel dashboard x hacker terminal.    *
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-bg: #0a0a0a;
+  --color-surface: #0f0f11;
+  --color-surface-2: #16161a;
+  --color-elevated: #1c1c21;
+  --color-border: #262629;
+  --color-border-bright: #34343a;
+  --color-muted: #8a8a94;
+  --color-fg: #ededf0;
+
+  --color-neon: #00ff88;
+  --color-neon-dim: #00cc6e;
+  --color-purple: #7c3aed;
+  --color-purple-light: #a78bfa;
+  --color-danger: #ff4d6d;
+  --color-warn: #ffcc4d;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(0, 255, 136, 0.25);
+  color: #eafff4;
+}
+
+/* thin neon-tinted scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0c0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a30;
+  border-radius: 999px;
+  border: 2px solid #0c0c0e;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a42;
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* subtle dotted/line grid backdrop */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .bg-grid-fade {
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .glow-neon {
+    box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.4), 0 0 24px -4px rgba(0, 255, 136, 0.55);
+  }
+  .glow-purple {
+    box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.45), 0 0 30px -6px rgba(124, 58, 237, 0.6);
+  }
+  .text-glow-neon {
+    text-shadow: 0 0 18px rgba(0, 255, 136, 0.55);
+  }
+  .text-glow-purple {
+    text-shadow: 0 0 18px rgba(167, 139, 250, 0.55);
+  }
+
+  .ring-dot {
+    box-shadow: 0 0 12px 2px currentColor;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * keyframes                                                          *
+ * ------------------------------------------------------------------ */
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.82); }
+}
+.animate-pulse-live { animation: pulse-live 1.4s ease-in-out infinite; }
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+.animate-scan { animation: scan 4s linear infinite; }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.12), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.animate-blink { animation: blink 1s step-end infinite; }
