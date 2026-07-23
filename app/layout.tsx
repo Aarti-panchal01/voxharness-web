@@ -15,14 +15,14 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "voxharness — test your voice AI agent over real phone calls",
+  title: "voxharness — automated testing for voice AI agents",
   description:
-    "voxharness automatically tests your voice AI agent over real phone calls. Measures latency, repetition, and naturalness in Hindi, Kannada, Telugu, Tamil, and English.",
-  metadataBase: new URL("https://voxharness.vercel.app"),
+    "voxharness calls your voice agent, plays the customer in Hindi/Kannada/Telugu/Tamil, and scores every response for latency, repetition, and naturalness. Zero humans.",
+  metadataBase: new URL("https://voxharness-web.vercel.app"),
   openGraph: {
     title: "voxharness",
     description:
-      "Stop manually picking up your own test calls. Automated voice-agent testing over real phone calls.",
+      "It calls your voice agent, plays the customer, and scores every response. Zero humans. Built from shipping production voice AI at Inverix.",
     type: "website",
   },
 };
