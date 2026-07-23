@@ -224,7 +224,7 @@ function OutboundCard() {
           </Badge>
         </div>
         <p className="mt-3 text-sm text-muted">
-          I want voxharness to call my agent.
+          voxharness calls your agent, plays the customer, and scores it. No human answers.
         </p>
       </CardHeader>
 
@@ -274,7 +274,7 @@ function InboundCard() {
           <Badge variant="purple">your agent calls</Badge>
         </div>
         <p className="mt-3 text-sm text-muted">
-          I want my agent to call voxharness.
+          Your agent dials voxharness; it answers, plays the customer, and scores it. No human answers.
         </p>
       </CardHeader>
 

@@ -518,14 +518,14 @@ const STEPS = [
   {
     icon: Phone,
     step: "01",
-    title: "Point your agent at our number",
-    body: "Drop in your voice agent's phone number or SIP endpoint. Pick a scenario and language — Hindi, Kannada, Telugu, Tamil, or English.",
+    title: "Give us your agent's number",
+    body: "voxharness calls your voice AI agent (or your agent calls voxharness). Pick a scenario and language — Hindi, Kannada, Telugu, Tamil, or English.",
   },
   {
     icon: PhoneCall,
     step: "02",
-    title: "We pick up and run your scenario",
-    body: "voxharness places a real call and drives a scripted conversation, turn by turn — measuring every response as it happens.",
+    title: "voxharness plays the customer",
+    body: "It speaks each customer line with TTS, listens to your agent's reply with STT, and drives the whole conversation turn by turn. No human ever picks up.",
   },
   {
     icon: BarChart3,
