@@ -31,7 +31,7 @@ export function SiteFooter() {
             rel="noreferrer"
             className="text-muted transition-colors hover:text-fg"
           >
-            aarti-tech-portfolio.vercel.app
+            aarti-panchal.site
           </a>
         </div>
       </div>
