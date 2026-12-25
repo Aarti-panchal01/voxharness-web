@@ -31,7 +31,7 @@ export function SiteFooter() {
             rel="noreferrer"
             className="text-muted transition-colors hover:text-fg"
           >
-            aarti-panchal.site
+            aarrtiiflux.me
           </a>
         </div>
       </div>
