@@ -27,3 +27,18 @@ Open http://localhost:3000.
 - The run on the home page is an example, not a recording of a real call.
 
 Built with Next.js, TypeScript, Tailwind CSS and Framer Motion.
+
+## The story
+
+**Why I built it.** The command line tool was hard to show to anyone. This page lets you start a test and watch the call happen.
+
+**What I learned**
+
+- Showing a call live is mostly about handling the slow and broken moments
+- An example run on the page explains the tool faster than text
+
+**With more time**
+
+- Save past runs, so you can compare two versions of an agent
+
+**Where it stands.** Finished, and live. See the [main repo](https://github.com/Aarti-panchal01/voxharness) for the full story.
